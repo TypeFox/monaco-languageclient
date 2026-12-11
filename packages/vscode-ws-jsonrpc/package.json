@@ -1,6 +1,6 @@
 {
   "name": "vscode-ws-jsonrpc",
-  "version": "4.0.3",
+  "version": "4.1.0",
   "description": "VSCode JSON RPC over WebSocket",
   "homepage": "https://github.com/TypeFox/monaco-languageclient/blob/main/packages/vscode-ws-jsonrpc/README.md",
   "bugs": {
@@ -45,7 +45,7 @@
     "build": "npm run build:msg && npm run clean && npm run compile"
   },
   "dependencies": {
-    "vscode-jsonrpc": "~9.0.3"
+    "vscode-jsonrpc": "~10.0.2"
   },
   "engines": {
     "node": ">=22",

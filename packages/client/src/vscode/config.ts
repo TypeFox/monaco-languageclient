@@ -9,13 +9,12 @@ import type { IExtensionManifest } from '@codingame/monaco-vscode-api/extensions
 import type { EnvironmentOverride } from '@codingame/monaco-vscode-api/workbench';
 import type { editor, Environment } from '@codingame/monaco-vscode-editor-api';
 import type { OpenEditor } from '@codingame/monaco-vscode-editor-service-override';
+import type { OpenEditor as ViewsServiceOpenEditor } from '@codingame/monaco-vscode-views-service-override';
 import type { ILogger } from '@codingame/monaco-vscode-log-service-override';
 
 export type OverallConfigType = 'extended' | 'classic';
 
 export type ViewsConfigTypes = 'EditorService' | 'ViewsService' | 'WorkbenchService';
-
-// export type HtmlContainerConfig = HTMLElement;
 
 export interface MonacoEnvironmentEnhanced extends Environment {
   vscodeApiInitialising?: boolean;
@@ -30,10 +29,23 @@ export interface UserConfiguration {
   json?: string;
 }
 
-export interface ViewsConfig {
-  $type: ViewsConfigTypes;
+export interface EditorConfig {
+  $type: 'EditorService';
   htmlContainer?: HTMLElement;
   openEditorFunc?: OpenEditor;
+}
+
+export interface ViewsConfig {
+  $type: 'ViewsService';
+  htmlContainer?: HTMLElement;
+  openEditorFunc?: ViewsServiceOpenEditor;
+  htmlAugmentationInstructions?: (htmlContainer: HTMLElement | null | undefined) => void;
+  viewsInitFunc?: () => Promise<void>;
+}
+
+export interface WorkbenchConfig {
+  $type: 'WorkbenchService';
+  htmlContainer?: HTMLElement;
   htmlAugmentationInstructions?: (htmlContainer: HTMLElement | null | undefined) => void;
   viewsInitFunc?: () => Promise<void>;
 }
@@ -45,7 +57,7 @@ export interface ExtensionConfig {
 
 export interface MonacoVscodeApiConfig {
   $type: OverallConfigType;
-  viewsConfig: ViewsConfig;
+  viewsConfig?: EditorConfig | ViewsConfig | WorkbenchConfig;
   serviceOverrides?: editor.IEditorOverrideServices;
   logLevel?: LogLevel | number;
   workspaceConfig?: IWorkbenchConstructionOptions;

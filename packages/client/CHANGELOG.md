@@ -2,6 +2,11 @@
 
 All notable changes to this npm module are documented in this file.
 
+## [11.1.0] - 2026-12-11
+
+- Updated all `@codingame/monaco-vscode` packages to `41.0.0`.
+- Updated to `vscode-ws-jsonrpc@4.1.0`.
+
 ## [11.0.3] - 2026-10-15
 
 - Windows compatibility concern: reserved directory name 'con' [#1067](https://github.com/TypeFox/monaco-languageclient/issues/1067)
@@ -247,7 +252,7 @@ All notable changes to this npm module are documented in this file.
 - Updated to version `3.2.3` of `@codingame/monaco-vscode` packages
 - Added missing dependency `@codingame/monaco-vscode-extensions-service-override`
 
-## [8.1.0] - 2024-03-22
+## [v] - 2024-03-22
 
 - Updated to version `3.2.1` of `@codingame/monaco-vscode` packages
 - Enhance TypeScript related examples [#611](https://github.com/TypeFox/monaco-languageclient/issues/611)

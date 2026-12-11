@@ -2,6 +2,10 @@
 
 All notable changes to this npm module are documented in this file.
 
+## [4.1.0] - unreleased
+
+- Updated `vscode-jsonrpc` to `10.0.2`.
+
 ## [4.0.3] - 2026-10-15
 
 - Doc Updates & Corrections [#1065](https://github.com/TypeFox/monaco-languageclient/pull/1065)

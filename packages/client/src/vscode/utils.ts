@@ -4,9 +4,10 @@
  * ------------------------------------------------------------------------------------------ */
 
 import type { editor } from '@codingame/monaco-vscode-editor-api';
-import type { OpenEditor } from '@codingame/monaco-vscode-editor-service-override';
+import type { IReference, IResolvedTextEditorModel, OpenEditor, IEditorOptions } from '@codingame/monaco-vscode-editor-service-override';
 import type { ILogger } from '@codingame/monaco-vscode-log-service-override';
 import type { MonacoEnvironmentEnhanced } from './config.js';
+import type { OpenEditor as ViewsServiceOpenEditor } from '@codingame/monaco-vscode-views-service-override';
 
 export const getEnhancedMonacoEnvironment = (): MonacoEnvironmentEnhanced => {
   if (typeof MonacoEnvironment === 'undefined') {
@@ -34,7 +35,12 @@ export const mergeServices = (overrideServices: editor.IEditorOverrideServices, 
   }
 };
 
-export const useOpenEditorStub: OpenEditor = async (modelRef, options, sideBySide, logger?: ILogger) => {
+export const useOpenEditorStub: OpenEditor | ViewsServiceOpenEditor = async (
+  modelRef: IReference<IResolvedTextEditorModel>,
+  options: IEditorOptions | undefined,
+  sideBySide?: boolean,
+  logger?: ILogger
+) => {
   logger?.info('Received open editor call with parameters: ', modelRef, options, sideBySide);
   return undefined;
 };

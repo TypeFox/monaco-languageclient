@@ -2,6 +2,11 @@
 
 All notable changes to this npm module are documented in this file.
 
+## [2026.12.1] - 2026-12-11
+
+- Updated all `@codingame/monaco-vscode` packages to `41.0.0`.
+- Updated to `monaco-languageclient@11.1.0`, `vscode-ws-jsonrpc@4.1.0` and `@typefox/monaco-editor-react@8.1.0`.
+
 ## [2026.10.1] - 2026-10-15
 
 - Doc Updates & Corrections [#1065](https://github.com/TypeFox/monaco-languageclient/pull/1065)

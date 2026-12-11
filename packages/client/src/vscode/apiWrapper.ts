@@ -20,13 +20,13 @@ import { encodeStringOrUrlToDataUrl } from 'monaco-languageclient/common';
 import { useWorkerFactory } from 'monaco-languageclient/workerFactory';
 import * as vscode from 'vscode';
 import 'vscode/localExtensionHost';
-import type { ExtensionConfig, MonacoVscodeApiConfig, ViewsConfig } from './config.js';
+import type { EditorConfig, ExtensionConfig, MonacoVscodeApiConfig, ViewsConfig, WorkbenchConfig } from './config.js';
 import { getEnhancedMonacoEnvironment, mergeServices, reportServiceLoading, useOpenEditorStub } from './utils.js';
 
 export interface MonacoVscodeApiConfigRuntime extends MonacoVscodeApiConfig {
   serviceOverrides: editor.IEditorOverrideServices;
   logLevel: LogLevel | number;
-  viewsConfig: ViewsConfig;
+  viewsConfig: EditorConfig | ViewsConfig | WorkbenchConfig;
 }
 
 export interface StartInstructions {
@@ -115,8 +115,9 @@ export class MonacoVscodeApiWrapper {
     const envEnhanced = getEnhancedMonacoEnvironment();
     if (viewsConfigType === 'ViewsService') {
       const getViewsServiceOverride = (await import('@codingame/monaco-vscode-views-service-override')).default;
+      const viewsConfig = this.apiConfig.viewsConfig as ViewsConfig;
       mergeServices(this.apiConfig.serviceOverrides, {
-        ...getViewsServiceOverride(this.apiConfig.viewsConfig.openEditorFunc ?? useOpenEditorStub)
+        ...getViewsServiceOverride({ openEditorFallback: viewsConfig.openEditorFunc ?? useOpenEditorStub })
       });
       envEnhanced.viewServiceType = 'ViewsService';
     } else if (viewsConfigType === 'WorkbenchService') {
