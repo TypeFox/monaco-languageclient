@@ -15,7 +15,8 @@ describe('Test MonacoEditorReactComp', { concurrent: false, tags: ['main'] }, ()
   const vscodeApiConfig: MonacoVscodeApiConfig = {
     $type: 'extended',
     viewsConfig: {
-      $type: 'ViewsService'
+      $type: 'ViewsService',
+      htmlContainer: undefined
     }
   };
 
@@ -47,7 +48,7 @@ describe('Test MonacoEditorReactComp', { concurrent: false, tags: ['main'] }, ()
   });
 
   test('views service: HTMLElement', async () => {
-    vscodeApiConfig.viewsConfig.htmlContainer = document.createElement('div');
+    vscodeApiConfig.viewsConfig!.htmlContainer = document.createElement('div');
     const editorAppConfig = createDefaultEditorAppConfig({
       modified: {
         text: 'const text = "Hello World!";',

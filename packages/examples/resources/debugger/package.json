@@ -1,6 +1,6 @@
 {
   "name": "graalpy-debugger",
-  "version": "2026.9.2",
+  "version": "2026.12.1",
   "description": "Monaco Language client Graalpy Debugger",
   "license": "MIT",
   "author": {
@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "express": "~5.2.1",
-    "monaco-languageclient": "~11.0.3",
+    "monaco-languageclient": "~11.1.0",
     "ws": "~8.21.0"
   },
   "devDependencies": {

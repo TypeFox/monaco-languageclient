@@ -73,14 +73,14 @@ Important Project changes and notes about the project's history are found [here]
 
 These are the current versions of packages from this repository and their alignment with **@codingame/monaco-vscode-api** **monaco-editor** and **vscode**:
 
-- **monaco-languageclient**: `11.0.3` (release date: 2026-10-15)
-- **@typefox/monaco-editor-react**: `8.0.3` (release date: 2026-10-15)
+- **monaco-languageclient**: `11.1.0` (release date: 2026-12-11)
+- **@typefox/monaco-editor-react**: `8.1.0` (release date: 2026-12-11)
 - **monaco-languageclient-examples**: private package
 - Aligned with:
-  - **@codingame/monaco-vscode-[editor]-api**: `37.6.0`
-  - **vscode**: `1.138.0`
-  - **monaco-editor**: `0.57.0`
-- **vscode-ws-jsonrpc**: `4.0.3` (release date: 2026-10-15)
+  - **@codingame/monaco-vscode-[editor]-api**: `41.0.0`
+  - **vscode**: `1.148.0`
+  - **monaco-editor**: `0.58.0`
+- **vscode-ws-jsonrpc**: `4.1.0` (release date: 2026-12-11)
 
 Find the [full compatibility table](https://github.com/TypeFox/monaco-languageclient/blob/main/docs/versions-and-history.md#monaco-editor--codingamemonaco-vscode-api-compatibility-table) with all previous versions.
 
@@ -231,8 +231,6 @@ None of the verification examples is part of the npm workspace. Some bring a sub
 - [webpack verification example](./verify/webpack) demonstrates how bundling can be achieved with webpack. You find the configuration here: [webpack.config.js](./verify/webpack/webpack.config.js). Please do: `cd verify/webpack && npm run verify`. It serves the client here: <http://localhost:8082>.
 
 - [Next.js verification example](./verify/next): demonstrates how to use `@typefox/monaco-editor-react` with Next.js, Please do: `cd verify/next && npm run verify`. It serves the client here: <http://localhost:8083>.
-
-- [Angular verification example](./verify/angular): If you want to test it, please do: `cd verify/angular && npm run verify`. It serves the client here: <http://localhost:8084>. **Important**: `monaco-languageclient` currently does not support the Angular build as it breaks the development and production build. We therefore use `@analogjs/vite-plugin-angular` which relies on Vite.
 
 ### VSCode integration
 

@@ -32,14 +32,14 @@ const downloadResource = async (url: string, targetDir: string, filename: string
 // https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${publisher}/vsextensions/${extension}/${version}/vspackage
 
 await downloadResource(
-  'https://marketplace.visualstudio.com/_apis/public/gallery/publishers/GitHub/vsextensions/github-vscode-theme/6.3.5/vspackage',
+  'https://marketplace.visualstudio.com/_apis/public/gallery/publishers/GitHub/vsextensions/github-vscode-theme/	6.6.1/vspackage',
   resolve(getLocalDirectory(), '../vsix/'),
   'github-vscode-theme.vsix'
 );
 
 // not yet used
 await downloadResource(
-  'https://marketplace.visualstudio.com/_apis/public/gallery/publishers/TypeFox/vsextensions/open-collaboration-tools/0.3.5/vspackage',
+  'https://marketplace.visualstudio.com/_apis/public/gallery/publishers/TypeFox/vsextensions/open-collaboration-tools/0.3.9/vspackage',
   resolve(getLocalDirectory(), '../vsix/'),
   'open-collaboration-tools.vsix'
 );

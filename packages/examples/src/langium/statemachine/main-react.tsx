@@ -20,7 +20,6 @@ export const runStatemachineReact = async (noControls: boolean) => {
   const root = ReactDOM.createRoot(document.getElementById('react-root')!);
   const App = () => {
     const [codeState, setCodeState] = useState<string>(text);
-    const [disposeLcState, setDisposeLcState] = useState<boolean | undefined>(undefined);
     const [triggerReprocessConfig, setTriggerReprocessConfig] = useState<number>(0);
 
     const onTextChanged = (textChanges: TextContents) => {
@@ -69,9 +68,6 @@ export const runStatemachineReact = async (noControls: boolean) => {
           >
             Reprocess Config
           </button>
-          <button style={{ background: 'orange' }} onClick={() => setDisposeLcState(!(disposeLcState ?? false))}>
-            Flip Language Client
-          </button>
 
           <MonacoEditorReactComp
             style={{ height: '50vh' }}
@@ -82,7 +78,6 @@ export const runStatemachineReact = async (noControls: boolean) => {
             logLevel={LogLevel.Debug}
             triggerReprocessConfig={triggerReprocessConfig}
             onConfigProcessed={() => console.log(' >>> config processed <<<')}
-            enforceLanguageClientDispose={disposeLcState}
             onDisposeLanguageClient={() => console.log(' >>> language client disposed <<<')}
           />
           <b>Debug:</b>
