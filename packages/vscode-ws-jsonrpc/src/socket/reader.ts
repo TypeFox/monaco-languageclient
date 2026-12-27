@@ -15,6 +15,8 @@ export class WebSocketMessageReader extends AbstractMessageReader implements Mes
   protected readonly socket: IWebSocket;
   protected state: 'initial' | 'listening' | 'closed' = 'initial';
   protected callback: DataCallback | undefined;
+  private readonly decoder = new TextDecoder();
+  private pendingBlob?: Promise<string>;
   // oxlint-disable-next-line @typescript-eslint/no-explicit-any
   protected readonly events: Array<{ message?: any; error?: any }> = [];
 
@@ -39,16 +41,7 @@ export class WebSocketMessageReader extends AbstractMessageReader implements Mes
     if (this.state === 'initial') {
       this.state = 'listening';
       this.callback = callback;
-      while (this.events.length !== 0) {
-        const event = this.events.pop()!;
-        if (event.message !== undefined) {
-          this.readMessage(event.message);
-        } else if (event.error !== undefined) {
-          this.fireError(event.error);
-        } else {
-          this.fireClose();
-        }
-      }
+      this.drainEvents();
     }
     return {
       dispose: () => {
@@ -64,16 +57,56 @@ export class WebSocketMessageReader extends AbstractMessageReader implements Mes
     super.dispose();
     this.state = 'initial';
     this.callback = undefined;
+    this.pendingBlob = undefined;
     this.events.splice(0, this.events.length);
+  }
+
+  private get shouldBuffer(): boolean {
+    return this.state === 'initial' || this.pendingBlob !== undefined;
+  }
+
+  private drainEvents(): void {
+    while (this.state === 'listening' && this.pendingBlob === undefined && this.events.length !== 0) {
+      const event = this.events.pop()!;
+      if (event.message !== undefined) {
+        this.readMessage(event.message);
+      } else if (event.error !== undefined) {
+        this.fireError(event.error);
+      } else {
+        this.fireClose();
+      }
+    }
+  }
+
+  private async readBlob(blob: Blob): Promise<void> {
+    const pending = blob.text();
+    this.pendingBlob = pending;
+    let event;
+    try {
+      event = { message: await pending };
+    } catch (error) {
+      event = { error };
+    }
+    if (this.pendingBlob === pending) {
+      this.pendingBlob = undefined;
+      // Deliver this frame before any messages, errors or close queued while it was decoding.
+      this.events.push(event);
+      this.drainEvents();
+    }
   }
 
   // oxlint-disable-next-line @typescript-eslint/no-explicit-any
   protected readMessage(message: any): void {
-    if (this.state === 'initial') {
+    if (this.shouldBuffer) {
       this.events.splice(0, 0, { message });
     } else if (this.state === 'listening') {
+      if (message instanceof Blob) {
+        void this.readBlob(message);
+        return;
+      }
       try {
-        const data = JSON.parse(message);
+        const text = message instanceof ArrayBuffer || ArrayBuffer.isView(message) ? this.decoder.decode(message) : message;
+        const data = JSON.parse(text);
         this.callback!(data);
       } catch (err) {
         const error: Error = {
@@ -88,7 +121,7 @@ export class WebSocketMessageReader extends AbstractMessageReader implements Mes
 
   // oxlint-disable-next-line @typescript-eslint/no-explicit-any
   protected override fireError(error: any): void {
-    if (this.state === 'initial') {
+    if (this.shouldBuffer) {
       this.events.splice(0, 0, { error });
     } else if (this.state === 'listening') {
       super.fireError(error);
@@ -96,11 +129,11 @@ export class WebSocketMessageReader extends AbstractMessageReader implements Mes
   }
 
   protected override fireClose(): void {
-    if (this.state === 'initial') {
+    if (this.shouldBuffer) {
       this.events.splice(0, 0, {});
     } else if (this.state === 'listening') {
       super.fireClose();
+      this.state = 'closed';
     }
-    this.state = 'closed';
   }
 }
